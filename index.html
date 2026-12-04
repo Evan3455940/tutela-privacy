@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutela privacy policy</title>
+<style>
+  :root { --bg: #0a0a0b; --ink: #f5f5f6; --dim: #a3a3a9; --line: #26262a; }
+  html { overflow-x: clip; } body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 36px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
+  p, li { color: var(--dim); } li { margin: 6px 0; } b { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); } .meta { color: var(--dim); margin: 0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tutela privacy policy</h1>
+<p class="meta">Tutela: Hacked Wallet Rescue, browser extension. Last updated 5 December 2026.</p>
+
+<p>Tutela helps you claim an airdrop from a hacked wallet into a safe wallet in one transaction. To do that it handles private keys, so this page says plainly what it keeps, where, and what leaves your browser.</p>
+
+<h2>What Tutela stores</h2>
+<ul>
+<li>The private key of the compromised wallet and the recovery phrase of the sponsor wallet that Tutela creates for you.</li>
+<li>Your safe wallet address, settings (network, auto lock time, optional relay and node addresses), the list of sites you connected, and an activity list of your claims.</li>
+<li>Everything secret is encrypted in your browser with a password only you know (AES-GCM, key derived from the password). It is kept in the extension's local storage on your device. Without your password nobody can read it, including us.</li>
+</ul>
+
+<h2>What we collect</h2>
+<p><b>Nothing.</b> Tutela has no server and no account. We do not collect, receive, sell, share or rent any personal data, keys, addresses or usage data. There is no analytics, no advertising and no tracking of any kind.</p>
+
+<h2>What leaves your browser</h2>
+<p>Only what a blockchain transaction needs, sent directly from your browser to the network you chose:</p>
+<ul>
+<li><b>Blockchain nodes.</b> To read balances, simulate a claim and send it, Tutela talks to public node providers for the selected network (for example BNB Chain nodes), or to a node you enter in Settings. These providers can see the wallet addresses involved and your IP address, like any wallet.</li>
+<li><b>Private relays.</b> On BNB Chain a claim is sent to private block builders (48 Club and bloXroute) so bots cannot see it early.</li>
+<li><b>Websites you connect.</b> A claim page you connect can see the compromised wallet's public address. It never receives a key.</li>
+</ul>
+<p>Private keys, recovery phrases and your password never leave your device and are never sent to any server, node or website.</p>
+
+<h2>Service fee and promo codes</h2>
+<p>A claim sends a share of the claimed tokens to the Tutela fee address, inside the same blockchain transaction. A promo code is checked on your device by verifying its signature. The check sends nothing anywhere.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><b>storage</b>: keeps the encrypted vault and settings.</li>
+<li><b>alarms</b>: locks Tutela after the time you choose.</li>
+<li><b>sidePanel</b>: shows the wallet in the browser side panel.</li>
+<li><b>Access to websites</b>: lets Tutela appear as a wallet on whatever claim page you open and answer its wallet requests. It reads nothing else on the page.</li>
+</ul>
+
+<h2>Your control</h2>
+<p>You can lock Tutela at any time, or use Settings, Reset everything, to delete all stored data. Removing the extension also deletes it. The recovery phrase of the sponsor wallet can be shown again only with your password, so keep a written copy. We cannot recover a lost password or phrase.</p>
+
+<h2>Children</h2>
+<p>Tutela is not directed at children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published at this address with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions: message <a href="https://x.com/evanjawadx">@evanjawadx</a> on X.</p>
+</main>
+</body>
+</html>
