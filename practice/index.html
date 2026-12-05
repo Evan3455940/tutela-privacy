@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tutela practice airdrop</title><meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c0d10; color: #f2f0ea; font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { width: min(460px, 92vw); display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; color: #bab7ae; }
+  .card { background: #14161a; border-radius: 16px; padding: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 10px; }
+  .k { color: #878479; font-size: 12px; } .v { font: 12.5px ui-monospace, Menlo, monospace; word-break: break-all; }
+  button { height: 44px; border: 0; border-radius: 12px; font: 600 14px inherit; cursor: pointer; background: #23272d; color: #f2f0ea; }
+  button.main { background: linear-gradient(180deg, #f3eee1, #e3dac3); color: #17140d; }
+  button:disabled { opacity: .4; cursor: default; }
+  pre { margin: 0; font: 12px ui-monospace, Menlo, monospace; color: #bab7ae; white-space: pre-wrap; word-break: break-all; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(217,201,163,.1); color: #eadfc2; align-self: flex-start; }
+</style></head><body><main>
+  <span class="tag">Practice only. Test coins, no value.</span>
+  <h1>Practice airdrop</h1>
+  <p>This page behaves like a real claim page. Connect, then claim. The tokens should arrive in your safe wallet.</p>
+  <div class="card"><div class="k">Wallet</div><div class="v" id="acct">not connected</div><div class="k">Airdrop contract</div><div class="v" id="claim">none, open this page from the Practice link in Tutela</div></div>
+  <button id="connect">Connect wallet</button>
+  <button id="go" class="main" disabled>Claim airdrop</button>
+  <div class="card"><div class="k">Status</div><pre id="out">Waiting.</pre></div>
+<script>
+  const q = new URLSearchParams(location.search), claimTo = q.get('claim');
+  const out = document.getElementById('out'), say = (t) => { out.textContent = t; };
+  let provider = null;
+  addEventListener('eip6963:announceProvider', (e) => { if (e.detail.info.name === 'Tutela') provider = e.detail.provider; });
+  dispatchEvent(new Event('eip6963:requestProvider'));
+  if (claimTo) document.getElementById('claim').textContent = claimTo;
+  document.getElementById('connect').onclick = async () => {
+    const p = provider || window.ethereum;
+    if (!p) return say('Tutela was not found. Is the extension on and this page reloaded?');
+    try { const a = await p.request({ method: 'eth_requestAccounts' }); window.acct = a[0]; document.getElementById('acct').textContent = a[0]; document.getElementById('go').disabled = !claimTo; say('Connected.'); }
+    catch (e) { say('Not connected: ' + e.message); }
+  };
+  document.getElementById('go').onclick = async () => {
+    const p = provider || window.ethereum;
+    say('Waiting for the Tutela window…');
+    try { const h = await p.request({ method: 'eth_sendTransaction', params: [{ from: window.acct, to: claimTo, data: '0x4e71d92d' }] }); say('Sent. Transaction: ' + h); }
+    catch (e) { say('Not sent: ' + e.message); }
+  };
+</script></main></body></html>
