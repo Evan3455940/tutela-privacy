@@ -8,6 +8,8 @@
   p { margin: 0; color: #bab7ae; }
   .card { background: #14161a; border-radius: 16px; padding: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 10px; }
   .k { color: #878479; font-size: 12px; } .v { font: 12.5px ui-monospace, Menlo, monospace; word-break: break-all; }
+  input { height: 42px; border: 0; border-radius: 10px; padding: 0 12px; background: #0c0d10; color: #f2f0ea; font: 12.5px ui-monospace, Menlo, monospace; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); outline: none; }
+  input:focus { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
   button { height: 44px; border: 0; border-radius: 12px; font: 600 14px inherit; cursor: pointer; background: #23272d; color: #f2f0ea; }
   button.main { background: linear-gradient(180deg, #f3eee1, #e3dac3); color: #17140d; }
   button:disabled { opacity: .4; cursor: default; }
@@ -17,21 +19,25 @@
   <span class="tag">Practice only. Test coins, no value.</span>
   <h1>Practice airdrop</h1>
   <p>This page behaves like a real claim page. Connect, then claim. The tokens should arrive in your safe wallet.</p>
-  <div class="card"><div class="k">Wallet</div><div class="v" id="acct">not connected</div><div class="k">Airdrop contract</div><div class="v" id="claim">none, open this page from the Practice link in Tutela</div></div>
+  <div class="card"><div class="k">Wallet</div><div class="v" id="acct">not connected</div><div class="k">Airdrop contract</div><div class="v" id="claim">none yet</div><input id="claimIn" placeholder="Paste the practice airdrop address from Tutela (0x…)" spellcheck="false" autocomplete="off"><div class="k" id="hint">In Tutela, switch to BNB Testnet or Sepolia, press Create practice airdrop on Home, then open the Practice page link shown there. Or paste the airdrop address here.</div></div>
   <button id="connect">Connect wallet</button>
   <button id="go" class="main" disabled>Claim airdrop</button>
   <div class="card"><div class="k">Status</div><pre id="out">Waiting.</pre></div>
 <script>
-  const q = new URLSearchParams(location.search), claimTo = q.get('claim');
+  const q = new URLSearchParams(location.search); let claimTo = q.get('claim');
+  const okAddr = (v) => /^0x[0-9a-fA-F]{40}$/.test((v || '').trim());
+  if (!okAddr(claimTo)) claimTo = null;
   const out = document.getElementById('out'), say = (t) => { out.textContent = t; };
   let provider = null;
   addEventListener('eip6963:announceProvider', (e) => { if (e.detail.info.name === 'Tutela') provider = e.detail.provider; });
   dispatchEvent(new Event('eip6963:requestProvider'));
-  if (claimTo) document.getElementById('claim').textContent = claimTo;
+  const refresh = () => { document.getElementById('claim').textContent = claimTo || 'none yet'; document.getElementById('go').disabled = !(claimTo && window.acct); document.getElementById('claimIn').style.display = claimTo ? 'none' : ''; document.getElementById('hint').style.display = claimTo ? 'none' : ''; };
+  document.getElementById('claimIn').addEventListener('input', (e) => { claimTo = okAddr(e.target.value) ? e.target.value.trim() : null; refresh(); });
+  refresh();
   document.getElementById('connect').onclick = async () => {
     const p = provider || window.ethereum;
     if (!p) return say('Tutela was not found. Is the extension on and this page reloaded?');
-    try { const a = await p.request({ method: 'eth_requestAccounts' }); window.acct = a[0]; document.getElementById('acct').textContent = a[0]; document.getElementById('go').disabled = !claimTo; say('Connected.'); }
+    try { const a = await p.request({ method: 'eth_requestAccounts' }); window.acct = a[0]; document.getElementById('acct').textContent = a[0]; refresh(); say(claimTo ? 'Connected. Press Claim airdrop.' : 'Connected. Now add the practice airdrop address above.'); }
     catch (e) { say('Not connected: ' + e.message); }
   };
   document.getElementById('go').onclick = async () => {
